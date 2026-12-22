@@ -1,3 +1,4 @@
+import { gameNames } from '../shared/setup'
 import { style } from '../app/style'
 import type { Context, Page } from '../app/types'
 import css from './wongpai.css?inline'
@@ -11,14 +12,16 @@ export function mount(ctx: Context): Page {
   const el = (id: string) => ctx.root.querySelector<HTMLElement>('#' + id)!
   el('hand').innerHTML = svg(300, 270, def + group(-50, 141, fan(0)))
   el('poly').innerHTML = '<svg viewBox="-123 -128 246 256">' + frame(20) + '</svg>'
-  for (const [id, suffix] of [
-    ['01', 'Cards'],
-    ['02', 'Dice'],
-  ]) {
+  for (const [i, name] of gameNames.entries()) {
+    const id = String(i + 1).padStart(2, '0')
+    const suffix = ['Cards', 'Dice'][i] ?? id
+    const tile = el('to' + suffix)
+    tile.querySelector('strong')!.textContent = name
     el('open' + suffix).textContent = ctx.active(id) ? 'กลับเข้าเกม' : 'เลือกเกมนี้'
-    el('to' + suffix).onclick = () => ctx.go(id)
+    tile.onclick = () => ctx.go(id)
   }
-  el('hub').insertAdjacentHTML('beforeend', '<button id="lock">ล็อกแอป</button>')
+  el('guide').textContent = 'จัดโต๊ะ · ' + ctx.n + ' คน'
+  el('guide').onclick = () => ctx.go('guide')
   el('lock').onclick = () => ctx.lock()
   return {}
 }

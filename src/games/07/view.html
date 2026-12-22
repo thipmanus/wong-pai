@@ -1,0 +1,14 @@
+
+<main>
+<header><div class="name"><svg viewBox="0 0 62 64" aria-hidden="true"><g stroke="#f2d093" stroke-width="2" stroke-linejoin="round"><path d="M31 8Q12 16 4 10L9 36Q11 49 31 58Q50 51 54 36L58 10Q50 16 31 8" fill="#092326"/><path d="M31 8Q12 16 4 10L9 36Q11 49 31 58Z" fill="#b92d3b"/><path d="m14 24 13 6q-9 6-13-6m34 0-13 6q9 6 13-6M22 39q9 5 18 0-9 11-18 0" fill="#ffdb8d"/><path d="m31 2 5 7-5 8-5-8Z" fill="#ffc45d"/></g></svg><h1>พวกมึงไม่ใช่พวกกู</h1></div><button class="outline" id="rules">กติกา</button></header>
+<section id="play">
+<button id="team"><span class="fan" id="fan" aria-hidden="true"></span><strong>สีไหนมากกว่า อยู่ทีมนั้น · 10 บังคับทีม</strong><span class="hint" id="caseLink">ถ้ามี 10 ทั้งสองสีล่ะ?</span></button>
+<button id="guess"><span class="step"><b id="yes">ทายถูก</b><span>หงายไพ่เพื่อน แล้วจั่วสกิล 1 ใบ</span></span><span class="step"><b id="no">ทายผิด</b><span>สลับไพ่ หงายใบที่เราได้มา</span></span></button>
+<h2 class="eyebrow">ไพ่สกิล · ใช้หรือผ่านแล้ววางใต้กอง</h2>
+<div class="rows" id="roles"></div>
+<p class="info">ไพ่ที่หงายแล้วนับสีตามเดิม แต่ห้ามสลับ</p>
+<button class="cta" id="end">หงายครบ 5 ใบ · แพ้ทั้งทีม</button>
+</section>
+<section id="score" hidden></section>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="ปิด" autofocus>×</button></div><div id="body"></div></dialog>

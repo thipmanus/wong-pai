@@ -1,0 +1,27 @@
+
+<main>
+<header><div class="name"><span id="emblem"></span><h1>ใครฝังไว้</h1></div><button class="outline" id="rules">กติกา</button></header>
+<section id="game">
+<div class="supply">
+<button id="safe"><span class="cards" id="safeArt" aria-hidden="true"></span><strong>A–10 · ปลอดภัย</strong><small>คนละ 3 ใบ</small></button>
+<button id="danger"><span class="cards" id="dangerArt" aria-hidden="true"></span><strong>J Q K · กับดัก</strong><small>คนละ 1 ใบ</small></button>
+</div>
+<section id="bidBox" aria-labelledby="bidTitle">
+<h2 class="panel-label" id="bidTitle">คำท้าปัจจุบัน</h2>
+<div class="dial">
+<button class="adjust" id="sub" aria-label="ลดจำนวนที่ท้า"></button>
+<div class="readout" aria-live="polite" aria-atomic="true"><span id="count">0</span><small>ใบ</small></div>
+<button class="adjust" id="add" aria-label="เพิ่มจำนวนที่ท้า"></button>
+</div>
+<p id="hint">กด + เมื่อมีคนเปิดคำท้า</p>
+</section>
+<div class="guides">
+<button class="guide" id="life"><span><strong>ชีวิตสุดท้าย</strong><small>เหลือใบเดียว เปิดของใครก่อนก็ได้</small></span></button>
+<button class="guide" id="trap"><span><strong>เปิดเจอกับดัก</strong><small>ใครเป็นคนเลือกไพ่ที่ต้องทิ้ง?</small></span></button>
+</div>
+<p class="tag" id="goal">ท้าสำเร็จ 2 ครั้ง หรือเหลือรอดคนสุดท้าย</p>
+<div class="foots"><button class="cta" id="reset">เริ่มรอบใหม่</button><button id="end">จบเกม</button></div>
+</section>
+<section id="score" hidden></section><p id="lost" hidden>เบราว์เซอร์นี้จำคำท้าไม่ได้ โปรดเปิดหน้านี้ค้างไว้</p>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="ปิด" autofocus>×</button></div><div id="body"></div></dialog>

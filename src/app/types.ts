@@ -2,6 +2,7 @@ export interface Context {
   root: HTMLElement
   n: number
   readonly guideN?: number
+  readonly ended?: boolean
   saved: unknown
   save(payload: unknown, players?: number): boolean
   end(): boolean

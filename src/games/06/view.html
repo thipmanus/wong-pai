@@ -1,0 +1,15 @@
+
+<main>
+<header><div class="name"><svg viewBox="0 0 58 60" aria-hidden="true"><g stroke="#071f1f" stroke-width="2.4" stroke-linejoin="round" transform="rotate(-12 29 30)"><path fill="#ffe6b0" d="M15 42C-2 38 4 12 28 12s29 28 12 30l-1 9-6 1-2-6v7h-7v-7l-2 6-6-1Z"/><path fill="#102a25" d="M11 27q1 17 13 7Zm33 0q-1 17-13 7Zm-16 9-3 6h6z"/><path fill="#ffb74c" d="m9 4 11 8 8-11 7 11 12-8-5 16H14Z"/><path fill="#c6452c" d="m28 9 4 5-4 4-4-4Z"/></g><path fill="#ffdc88" d="m48 1 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM7 40l2 6 5 2-5 1-2 7-2-7-5-1 5-2Z"/></svg><h1>ลากมึงไปด้วย</h1></div><button class="outline" id="rules">กติกา</button></header>
+<section id="play">
+<div class="strip"><div><b class="cap" id="draw">จั่วต่อ</b><p>เปิดไพ่เพิ่ม 1 ใบ</p></div><div><b class="cap" id="stay">หยุด</b><p>ล็อกแต้ม กันทุกสกิล</p></div>
+<div class="warn" id="risk"><b>เลขซ้ำ ไม่มี Q</b> แตกทันที 0 แต้ม</div></div>
+<h2 class="eyebrow">ไพ่สกิล</h2>
+<div class="rows" id="roles"></div>
+<p class="row-note">J Q K ทุกดอกไม่มีแต้ม ไม่นับเป็นเลขซ้ำ</p>
+<button id="demo" class="more"><span class="stack" id="try">โดน J แล้วเปิดได้ K จะเกิดอะไรขึ้น?</span></button>
+<div class="foot"><button id="end" class="cta">จบเกม · นับแต้ม</button><p class="info">เมื่อทุกคนหยุดหรือแตก หรือไพ่หมดกอง</p></div>
+</section>
+<section id="score" hidden></section>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="ปิด" autofocus>×</button></div><div id="body"></div></dialog>

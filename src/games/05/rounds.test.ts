@@ -1,0 +1,75 @@
+// @vitest-environment jsdom
+import { expect, test } from 'vitest'
+import { game, click, button } from '../../../tests/integration/test-table'
+import { mount, migrate, valid } from './index'
+test('six rounds allow undo from summary and cancel without writing', async () => {
+  const ctx = game(mount, 8)
+  expect(ctx.saved).toBe(1)
+  for (const step of [2, 3, 4, 5, 6, 7]) {
+    click('#next')
+    click('#next')
+    expect(ctx.saved).toBe(step)
+    await Promise.resolve()
+  }
+  expect(button('#result').hidden).toBe(false)
+  click('#undo')
+  expect(button('#current').textContent).toBe('6')
+  click('#restart')
+  click('#cancel')
+  expect(ctx.saved).toBe(6)
+  click('#restart')
+  click('#agree')
+  expect(ctx.saved).toBe(1)
+  click('#end')
+  click('#agree')
+  expect(ctx.saved).toBeNull()
+  expect(button('#result').textContent).toContain('จัดโต๊ะใหม่')
+})
+test('A♣ follows K♠ and crossing each capacity takes only the old cards', () => {
+  game(mount, 4)
+  click('#learn')
+  expect(button('#answer').textContent).toContain('วนไปต่อ K♠')
+  click('[data-n="16"]')
+  expect(button('#answer').textContent).toContain('ลงแถว 1')
+  click('[data-n="18"]')
+  expect(button('#answer').textContent).toContain('ลงแถว 2')
+  click('#close')
+  for (const [i, capacity] of [3, 4, 5, 6].entries()) {
+    click('[data-s="' + i + '"]')
+    expect(button('#body').textContent).toContain('ใบที่ ' + (capacity + 1) + ' ทำแถวแตก')
+    expect(button('#body').textContent).toContain('−' + capacity + ' แต้ม')
+    click('#ok')
+  }
+})
+test('N=3 displays two rows, keeps six rounds, and respects failed saves', () => {
+  const ctx = game(mount, 3, 4)
+  click('#rules')
+  expect(button('#body').textContent).toContain('เปิด 2 หัวแถว')
+  expect(button('#body').textContent).toContain('วางครบ 3 ใบ')
+  click('#try')
+  click('#close')
+  ctx.save = () => false
+  click('#next')
+  expect(button('#current').textContent).toBe('4')
+})
+test('legacy zero waits for explicit start and only 1–7 are resumable', () => {
+  expect(migrate('0')).toBeNull()
+  expect(migrate('7')).toEqual({ payload: 7, players: 8 })
+  expect(() => migrate('8')).toThrow()
+  expect(valid(0)).toBe(false)
+  const ctx = game(mount, 5, null, { ended: true })
+  expect(button('#next').textContent).toBe('เริ่มรอบแรก')
+  click('#next')
+  expect(ctx.saved).toBe(1)
+})
+test('undo keeps saved N even at round one and a restart adopts the new guide count', () => {
+  const ctx = game(mount, 8, 2, { guideN: 3 })
+  click('#undo')
+  expect(ctx.n).toBe(8)
+  expect(button('.team b').textContent).toBe('8')
+  click('#restart')
+  click('#agree')
+  expect(ctx.n).toBe(3)
+  expect(button('.team b').textContent).toBe('3')
+  expect(button('.back-to-hub').textContent).not.toContain('8 คน')
+})

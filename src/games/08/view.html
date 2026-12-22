@@ -1,0 +1,21 @@
+<main>
+<header><div class="name"><svg viewBox="0 0 62 58" aria-hidden="true"><g stroke="#f1c572" stroke-width="2.1" stroke-linejoin="round"><path d="M7 23Q-1 2 19 10L27 13Q31 11 36 13L44 10Q62 3 55 25L60 34 49 46 31 54 13 46 2 34Z" fill="#132923"/><path d="M7 14 16 16 11 21ZM55 14 46 16 51 21ZM7 29Q18 14 31 29Q44 14 55 29L40 32Q36 44 32 43H30Q26 44 22 32Z" fill="#ffe6ac" stroke="none"/><path d="M12 34 24 36Q19 42 12 34M50 34 38 36Q43 42 50 34" fill="#ffdf8e"/><path d="M19 44Q31 41 43 44L31 52Z" fill="#ffde8e"/><path d="M26 42H36L31 47Z" fill="#0c2922" stroke="none"/><path d="M18 14 20 2 30 8 42 2 44 14Z" fill="#b94134"/></g></svg><h1>สามได้ สี่ปล้น</h1></div><button class="outline" id="rules">กติกา</button></header>
+<section id="play">
+<div class="top"><p class="stats">8 คน <i></i> คนละ 5 ใบ <i></i> กลางวง 12 ใบ</p><div id="art" class="art" aria-hidden="true"></div><h2 class="win" id="win">เก็บไพ่คะแนนครบ 6 ใบก่อนชนะ</h2></div>
+<h2 class="eyebrow">เลือกเปิดทีละใบ</h2>
+<div class="options">
+<button class="pick" id="low">ใบต่ำสุด</button>
+<button class="pick" id="high">ใบสูงสุด</button>
+<button class="pick" id="middle">ไพ่กลางวง</button>
+</div>
+<p class="tip">เรียกไพ่ใครก็ได้ รวมถึงตัวเอง · A ต่ำสุด K สูงสุด</p>
+<div class="effects">
+<button class="signal" id="take"><span class="smallcards" id="set"></span><span><strong>เลขเดียวกัน 3 ใบ · +3</strong><small>เก็บเป็นคะแนน แยกจากไพ่ในมือ</small></span></button>
+<button class="signal rob" id="rob"><span class="smallcards" id="fourth"></span><span><strong>เจอใบที่ 4 · ปล้นได้ +2</strong><small>ถ้าเป็นชุดตัวเอง เก็บเพิ่ม 1 ใบ</small></span></button>
+</div>
+<p class="tip">ถ้าเลขไม่ตรงและไม่ใช่ใบปล้น ให้คืนไพ่ที่เดิม</p>
+<div class="foot"><button class="cta" id="start">ลองเปิดไพ่กลางวง</button><button id="end">จบเกม · วิธีนับคะแนน</button></div>
+</section>
+<section id="finish" hidden></section>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="ปิด" autofocus>×</button></div><div id="body"></div></dialog>

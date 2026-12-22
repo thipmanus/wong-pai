@@ -1,0 +1,19 @@
+
+<main>
+<header><div class="name" id="logo"><h1>เชื่อกูดิ</h1></div><button class="ghost" data-action="rules"><span data-icon="book"></span>กติกา</button></header>
+<div class="intro"><b>8 คน</b><i></i>เอา K ออก 4 ใบ<i></i>แจกคนละ 6 ใบ</div>
+<div class="fan" id="cards"></div>
+<section class="board">
+<h2><span data-icon="eye"></span>ใครรับไพ่โทษ?</h2>
+<table aria-label="ดูคำตอบของผู้รับเทียบกับคำพูดของผู้ส่งล่าสุด">
+<thead><tr><th>คุณตอบ</th><th>เขาพูดจริง</th><th>เขาโกหก</th></tr></thead>
+<tbody>
+<tr><td>เชื่อ</td><td class="mint">คนส่งล่าสุด</td><td class="pink">คุณ</td></tr>
+<tr><td>ไม่เชื่อ</td><td class="pink">คุณ</td><td class="mint">คนส่งล่าสุด</td></tr>
+</tbody></table>
+<div class="outcome"><span data-icon="swap"></span>คนรับไพ่โทษเริ่มตาถัดไป</div>
+</section>
+<aside class="warning"><div id="trap" style="display:contents"></div><div><h2>แพ้ทันทีเมื่อ</h2><p>ได้ไพ่โทษดอกเดียวกันครบ <b>3 ใบ</b><br>หรือถึงตาเริ่มส่งแล้วไพ่ในมือหมด</p></div></aside>
+<footer id="actions"></footer>
+</main>
+<dialog id="sheet" aria-labelledby="title"></dialog>

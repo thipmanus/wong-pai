@@ -1,0 +1,32 @@
+
+<main class="frame">
+<header>
+<div class="brand"><span data-icon="fan"></span><span>วงไพ่</span></div>
+<div class="logo"><span data-icon="deco"></span><h1>เหลี่ยมจัด</h1><span data-icon="deco" class="flip"></span></div>
+<button class="flat" id="help"><span data-icon="book"></span>กติกา</button>
+</header>
+<div class="stats">
+<div class="stat"><i data-icon="heart"></i><b>2</b><span>ชีวิตเริ่มต้น</span></div>
+<div class="stat"><i data-icon="coins"></i><b>4</b><span>เหรียญสูงสุด</span></div>
+<div class="stat"><i data-icon="target"></i><b>2</b><span>ค่าลอบสังหาร</span></div>
+<div class="stat"><i data-icon="crown"></i><b>4</b><span>ค่าประหาร</span></div>
+</div>
+<section id="grid" class="roles" aria-label="แตะเพื่อดูสกิลทั้ง 8 บทบาท"></section>
+<footer class="bottom">
+<div id="tip" class="lined">แตะการ์ดดูสกิล <b>◆</b> ใช้ไพ่จริง 1 สำรับ</div>
+<div id="prep" class="menu">
+<div class="step" role="group" aria-label="จำนวนผู้เล่น">
+<button id="minus" aria-label="ลดจำนวนผู้เล่น" data-icon="minus"></button>
+<output id="playerCount" aria-live="polite">8 คน</output>
+<button id="plus" aria-label="เพิ่มจำนวนผู้เล่น" data-icon="plus"></button>
+</div>
+<button class="mainBtn" id="play"><i data-icon="dice"></i>สุ่มคนเริ่มเกม</button>
+</div>
+<div id="started" class="menu" hidden>
+<button id="starter"></button>
+<button class="flat" id="reset"><i data-icon="reset"></i>เริ่มใหม่</button>
+<button class="flat" id="end">จบเกม</button>
+</div>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="caption"><button id="close" aria-label="ปิด" data-icon="close" autofocus></button><div id="content"></div></dialog>

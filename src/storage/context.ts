@@ -5,6 +5,7 @@ import { preferences } from './preferences'
 function resumable(id: string, payload: unknown) {
   return (
     payload != null &&
+    !(id === '03' && payload === 0) &&
     !(
       id === '01' &&
       typeof payload === 'object' &&
@@ -23,11 +24,10 @@ function active(store: Store, id: string) {
     }
     // Show a resume hint for older games before their first lazy migration.
     switch (id) {
-      case '01':
-        return (
-          Boolean(JSON.parse(store.getItem('readTable1') ?? 'null')?.screen) &&
-          JSON.parse(store.getItem('readTable1')!).screen !== 'home'
-        )
+      case '01': {
+        const screen = JSON.parse(store.getItem('readTable1') ?? 'null')?.screen
+        return Boolean(screen) && screen !== 'home'
+      }
       case '02':
         return Number(store.getItem('table-duo-target')) > 0
       case '03':
@@ -77,7 +77,13 @@ export function gameContext(
     get guideN() {
       return count()
     },
-    n: game.current && resumable(id, game.current.payload) ? game.current.players : count(),
+    get ended() {
+      return game.ended
+    },
+    n:
+      game.current && (id !== '01' || resumable(id, game.current.payload))
+        ? game.current.players
+        : count(),
     saved: game.current?.payload ?? null,
     active: (target) => active(store, target),
     setCount: (n) =>

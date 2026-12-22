@@ -68,3 +68,18 @@ it('isolates corrupt preferences or unrelated games', () => {
   expect(enter('hub').active('03')).toBe(false)
   expect(warn).toHaveBeenCalled()
 })
+it('distinguishes an ended game from an unopened one across reloads', () => {
+  const game = enter('05')
+  expect(game.ended).toBe(false)
+  game.save(1)
+  game.end()
+  expect(enter('05').ended).toBe(true)
+  const restarted = enter('05')
+  restarted.save(1)
+  expect(restarted.ended).toBe(false)
+})
+it('retains the inactive game 03 setup without a resume label', () => {
+  enter('03', () => true).save(0, 4)
+  expect(enter('hub').active('03')).toBe(false)
+  expect(enter('03', () => true).n).toBe(4)
+})

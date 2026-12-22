@@ -229,3 +229,31 @@ test.each([true, false])(
     }
   },
 )
+test('ten original game identities, whole-tile navigation, resume and guide links', () => {
+  const { ctx, route } = context(6)
+  ctx.active = (id) => id === '08'
+  hub(ctx)
+  const tiles = [...ctx.root.querySelectorAll('.tile')]
+  expect(tiles.map((t) => t.querySelector('strong')?.textContent)).toEqual([
+    'จับทาง',
+    'สองขั้ว',
+    'เหลี่ยมจัด',
+    'เรียงใจ',
+    'แถวแตก',
+    'ลากมึงไปด้วย',
+    'พวกมึงไม่ใช่พวกกู',
+    'สามได้ สี่ปล้น',
+    'ใครฝังไว้',
+    'เชื่อกูดิ',
+  ])
+  for (const [i, tile] of tiles.entries()) {
+    const art = tile.querySelector('svg')!
+    expect(art).toBeTruthy()
+    art.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(route()).toBe(String(i + 1).padStart(2, '0'))
+    expect(tile.querySelector('.action')?.textContent).toBe(i === 7 ? 'กลับเข้าเกม' : 'เลือกเกมนี้')
+  }
+  expect(ctx.root.querySelector('#guide')?.textContent).toBe('จัดโต๊ะ · 6 คน')
+  click('#guide')
+  expect(route()).toBe('guide')
+})

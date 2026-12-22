@@ -80,6 +80,9 @@ export function session(store: Store, id: string, codec: Codec) {
     if (legacy !== null) write(codec.migrate(legacy))
   }
   return {
+    get ended() {
+      return raw !== null && current === null
+    },
     get current() {
       return current
     },
