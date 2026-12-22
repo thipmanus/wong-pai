@@ -1,0 +1,33 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build with disposable CI verifier
+        env:
+          WONGPAI_ACCESS: ${{ runner.temp }}/access.json
+        run: |
+          node --input-type=module <<'JS'
+          import { randomBytes } from 'node:crypto'
+          import { writeFileSync } from 'node:fs'
+          writeFileSync(process.env.WONGPAI_ACCESS, JSON.stringify({
+            version: 1, algorithm: 'SHA-256', encoding: 'UTF-8',
+            hex: randomBytes(32).toString('hex'), unlockKey: 'wongpai.access.v1'
+          }))
+          JS
+          npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

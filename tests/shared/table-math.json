@@ -1,0 +1,422 @@
+[
+  {
+    "people": 2,
+    "game": 1,
+    "status": "skip",
+    "math": "เริ่มเล่นได้เมื่อมี 3 คน"
+  },
+  {
+    "people": 2,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 6 ใบ + กองจั่ว 46 ใบ"
+  },
+  {
+    "people": 2,
+    "game": 3,
+    "status": "skip",
+    "math": "เริ่มเล่นได้เมื่อมี 4 คน"
+  },
+  {
+    "people": 2,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 26 โจทย์ก่อนสับใหม่ · เหลือ 0 ใบ"
+  },
+  {
+    "people": 2,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 12 ใบ + หัวแถว 2 ใบ + เก็บนอกเกม 38 ใบ"
+  },
+  {
+    "people": 2,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 2,
+    "game": 7,
+    "status": "skip",
+    "math": "วงที่แนะนำ 5–8 คน"
+  },
+  {
+    "people": 2,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 20 ใบ = แจก 10 ใบ + กลาง 10 ใบ"
+  },
+  {
+    "people": 2,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 6 ใบ + กับดัก 2 ใบ + สำรอง 44 ใบ"
+  },
+  {
+    "people": 2,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 12 ใบ + เก็บนอกเกม 36 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 10 ใบ + เปิด 2 ใบ + กองจั่ว 40 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 9 ใบ + กองจั่ว 43 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 3,
+    "status": "skip",
+    "math": "เริ่มเล่นได้เมื่อมี 4 คน"
+  },
+  {
+    "people": 3,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 17 โจทย์ก่อนสับใหม่ · เหลือ 1 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 18 ใบ + หัวแถว 2 ใบ + เก็บนอกเกม 32 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 3,
+    "game": 7,
+    "status": "skip",
+    "math": "วงที่แนะนำ 5–8 คน"
+  },
+  {
+    "people": 3,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 24 ใบ = แจก 15 ใบ + กลาง 9 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 9 ใบ + กับดัก 3 ใบ + สำรอง 40 ใบ"
+  },
+  {
+    "people": 3,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 18 ใบ + เก็บนอกเกม 30 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 15 ใบ + เปิด 2 ใบ + กองจั่ว 35 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 12 ใบ + กองจั่ว 40 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 3,
+    "status": "base",
+    "math": "แจก 8 ใบ + กองกลาง 44 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 13 โจทย์ก่อนสับใหม่ · เหลือ 0 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 24 ใบ + หัวแถว 2 ใบ + เก็บนอกเกม 26 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 4,
+    "game": 7,
+    "status": "tune",
+    "math": "แจก 20 ใบ + เก็บนอกเกม 20 ใบ + สกิล 12 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 32 ใบ = แจก 20 ใบ + กลาง 12 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 12 ใบ + กับดัก 4 ใบ + สำรอง 36 ใบ"
+  },
+  {
+    "people": 4,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 24 ใบ + เก็บนอกเกม 24 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 20 ใบ + เปิด 2 ใบ + กองจั่ว 30 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 15 ใบ + กองจั่ว 37 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 3,
+    "status": "base",
+    "math": "แจก 10 ใบ + กองกลาง 42 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 10 โจทย์ก่อนสับใหม่ · เหลือ 2 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 30 ใบ + หัวแถว 3 ใบ + เก็บนอกเกม 19 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 5,
+    "game": 7,
+    "status": "tune",
+    "math": "แจก 25 ใบ + เก็บนอกเกม 15 ใบ + สกิล 12 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 36 ใบ = แจก 25 ใบ + กลาง 11 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 15 ใบ + กับดัก 5 ใบ + สำรอง 32 ใบ"
+  },
+  {
+    "people": 5,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 30 ใบ + เก็บนอกเกม 18 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 25 ใบ + เปิด 2 ใบ + กองจั่ว 25 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 18 ใบ + กองจั่ว 34 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 3,
+    "status": "base",
+    "math": "แจก 12 ใบ + กองกลาง 40 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 8 โจทย์ก่อนสับใหม่ · เหลือ 4 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 36 ใบ + หัวแถว 3 ใบ + เก็บนอกเกม 13 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 6,
+    "game": 7,
+    "status": "tune",
+    "math": "แจก 30 ใบ + เก็บนอกเกม 10 ใบ + สกิล 12 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 40 ใบ = แจก 30 ใบ + กลาง 10 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 18 ใบ + กับดัก 6 ใบ + สำรอง 28 ใบ"
+  },
+  {
+    "people": 6,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 36 ใบ + เก็บนอกเกม 12 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 30 ใบ + เปิด 2 ใบ + กองจั่ว 20 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 21 ใบ + กองจั่ว 31 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 3,
+    "status": "base",
+    "math": "แจก 14 ใบ + กองกลาง 38 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 7 โจทย์ก่อนสับใหม่ · เหลือ 3 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 5,
+    "status": "tune",
+    "math": "แจก 42 ใบ + หัวแถว 4 ใบ + เก็บนอกเกม 6 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 7,
+    "game": 7,
+    "status": "tune",
+    "math": "แจก 35 ใบ + เก็บนอกเกม 5 ใบ + สกิล 12 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 8,
+    "status": "tune",
+    "math": "ใช้ 44 ใบ = แจก 35 ใบ + กลาง 9 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 21 ใบ + กับดัก 7 ใบ + สำรอง 24 ใบ"
+  },
+  {
+    "people": 7,
+    "game": 10,
+    "status": "tune",
+    "math": "48 ใบ = แจก 42 ใบ + เก็บนอกเกม 6 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 1,
+    "status": "base",
+    "math": "แจก 35 ใบ + เปิด 2 ใบ + กองจั่ว 15 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 2,
+    "status": "base",
+    "math": "แจก 24 ใบ + กองจั่ว 28 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 3,
+    "status": "base",
+    "math": "แจก 16 ใบ + กองกลาง 36 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 4,
+    "status": "base",
+    "math": "แจกได้ 6 โจทย์ก่อนสับใหม่ · เหลือ 4 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 5,
+    "status": "base",
+    "math": "แจก 48 ใบ + หัวแถว 4 ใบ + เก็บนอกเกม 0 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 6,
+    "status": "base",
+    "math": "ใช้ทั้ง 52 ใบ รวม J Q K ทุกดอก"
+  },
+  {
+    "people": 8,
+    "game": 7,
+    "status": "base",
+    "math": "แจก 40 ใบ + เก็บนอกเกม 0 ใบ + สกิล 12 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 8,
+    "status": "base",
+    "math": "ใช้ 52 ใบ = แจก 40 ใบ + กลาง 12 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 9,
+    "status": "base",
+    "math": "ปลอดภัย 24 ใบ + กับดัก 8 ใบ + สำรอง 20 ใบ"
+  },
+  {
+    "people": 8,
+    "game": 10,
+    "status": "base",
+    "math": "48 ใบ = แจก 48 ใบ + เก็บนอกเกม 0 ใบ"
+  }
+]

@@ -1,0 +1,11 @@
+<main class="felt" id="poles">
+<header><button id="lobby">เลือกเกม</button><h2>สองขั้ว</h2><button id="how">วิธีเล่น</button></header>
+<div aria-live="polite"><div class="orn" id="caption">ลูกเต๋า D20</div><h1 id="goal">ทอยหาเป้า</h1></div>
+<svg id="die" viewBox="-165 -128 330 256" aria-hidden="true"></svg>
+<div class="summary"><div>หงายล็อก<b>1 ใบ</b></div><div>จั่วเพิ่ม<b>1 ใบ</b></div><div>สลับ / สกิล<b>3 สิทธิ์</b></div></div>
+<div class="score" id="scores"></div>
+<p class="sub">A = 1 · 10 / J / Q / K = 10<br>หารสองแล้วปัดลงก่อนใส่เครื่องหมาย</p>
+<div class="actions" id="ranks"><button id="jack"><b>J</b>ขโมย</button><button id="queen"><b>Q</b>จัดกอง</button><button id="king"><b>K</b>บงการ</button></div>
+<div class="actions"><button id="roll" class="prime">ทอย D20</button><button id="stopGame" hidden>จบเกม</button></div>
+</main>
+<dialog id="info" aria-labelledby="infoTitle"><header><h2 id="infoTitle"></h2><button id="dismiss" class="close" aria-label="ปิด">×</button></header><div id="content"></div><button class="prime" id="confirm"></button><button id="cancel">ยกเลิก</button></dialog>
