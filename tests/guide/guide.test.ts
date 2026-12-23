@@ -43,4 +43,5 @@ it('explains that count changes apply to the next game in the integrated guide',
   open('guide', guide)
   expect(find('.bar').textContent).toContain('ใช้กับเกมใหม่เท่านั้น')
   expect(find('footer').textContent).not.toContain('คู่มือนี้ใช้แยก')
+  expect(find('footer').textContent).toContain('คู่มือนี้ใช้จัดโต๊ะตามจำนวนคน')
 })

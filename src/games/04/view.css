@@ -203,3 +203,25 @@ dialog p{margin:9px 0 18px;line-height:1.65}
 @media(max-width:370px),(max-height:680px){main{padding:14px 12px 18px;gap:14px}.paper{padding:25px 18px 22px}#topic{font-size:1.73rem;margin:16px auto}#topic.wide{font-size:1.38rem}.scale{margin:15px 0 5px}#end{min-height:44px}.action{min-height:52px}.progress,footer{font-size:.85rem}}
 @media(min-width:790px) and (min-height:700px){main{width:min(76vw,670px)}.paper{padding:44px 42px}#topic{font-size:2.65rem}#topic.wide{font-size:2.15rem}.value{font-size:1.53rem}}
 @media(prefers-reduced-motion:no-preference){.appear{animation:show .2s ease-out}@keyframes show{from{opacity:.18;transform:translateY(5px)}to{opacity:1;transform:none}}}
+
+/* Use the space above the centered prompt for navigation.
+   Reserve equal padding on both sides so short screens can scroll. */
+body:has(#confirmEnd){
+  --route-nav-height:max(50px,calc(44px + env(safe-area-inset-top)));
+  position:relative
+}
+.back-to-hub{
+  position:absolute;
+  inset:0 0 auto;
+  z-index:1
+}
+.back-to-hub + main{
+  padding-top:calc(max(18px,env(safe-area-inset-top)) + var(--route-nav-height));
+  padding-bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--route-nav-height))
+}
+@media(max-width:370px),(max-height:680px){
+  .back-to-hub + main{
+    padding-top:calc(14px + var(--route-nav-height));
+    padding-bottom:calc(18px + var(--route-nav-height))
+  }
+}
