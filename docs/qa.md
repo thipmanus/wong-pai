@@ -11,6 +11,19 @@
 | Lock deep link, รหัสนำศูนย์, D20 reload และส่งเครื่อง | PASS | In-app browser จาก production build บน `/wong-pai/` ด้วย verifier ชั่วคราว |
 | Playwright E2E และภาพ 45 คู่ | UNVERIFIED | Chromium headless เปิดไม่ได้ใน sandbox ของ macOS ที่ขั้น Mach port rendezvous ก่อนเริ่มเทสต์ |
 
+## Milestones 2–3
+
+| ข้อกำหนด | ผล | สภาพแวดล้อมและหลักฐาน |
+|---|---|---|
+| Regression และ coverage | PASS | `npm run coverage` บน Node 24.22.2, 190 tests, statements 96.56%, branches 90.85%, functions 98.41%, lines 98.36% |
+| Lint, TypeScript และ build | PASS | `npm run lint` และ `npm run build` เกมเหลี่ยมจัดมี chunk ขนาดประมาณ 1 MB ก่อนบีบอัด เนื่องจาก sprite จากต้นฉบับ |
+| Cold start บน path ย่อย | PASS | เตรียมแคชแล้วล็อกและปิดแท็บ หยุด localhost และยืนยันว่าต่อเซิร์ฟเวอร์ไม่ได้ เปิดแท็บใหม่ ปลดล็อก เปิดครบ 10 เกม และเปลี่ยนจำนวนในคู่มือได้ |
+| Cache และ update logic | PASS | Vitest ตรวจ worker build, รายการ precache, ขอบเขตแคช และการยืนยันอัปเดต |
+| Browser update, Playwright E2E และภาพ 130 คู่ | UNVERIFIED | มีชุดทดสอบและสคริปต์จับภาพ Chromium headless ถูกปฏิเสธใน macOS sandbox ก่อนเริ่มรันทดสอบ |
+| ติดตั้งและเปิดจากไอคอนบน iOS และ Android | UNVERIFIED | ยังไม่มีผลทดสอบจากเครื่องจริง |
+
+คู่มือปรับข้อความให้ชัดว่าจำนวนคนใหม่ใช้กับเกมใหม่เท่านั้น ผลตรวจ pixel diff และภาพเปรียบเทียบยังรอการรันบนสภาพแวดล้อมที่เปิด Chromium ได้
+
 ## ทำซ้ำบนเครื่องที่รัน Chromium ได้
 
 ```sh

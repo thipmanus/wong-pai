@@ -1,4 +1,5 @@
 import type { RouteModule } from './types'
+import { register } from '../pwa/register'
 import { start } from './start'
 import shell from '../hub/wongpai.css?inline'
 
@@ -21,4 +22,5 @@ const dispose = start(
   load,
   shell,
 )
+if (import.meta.env.PROD) register()
 if (import.meta.hot) import.meta.hot.dispose(dispose)

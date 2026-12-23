@@ -20,6 +20,8 @@
 
 ## Milestone 3 · PWA และ QA
 
-- เพิ่ม manifest, icons, service worker และการควบคุม update
-- ตรวจ cold start offline, app scope, cache isolation, migration, E2E และภาพ 130 คู่
-- เพิ่มวิธีติดตั้ง iOS และ Android แล้ว commit และ push
+- เพิ่ม manifest และไอคอนสำหรับติดตั้ง รวมถึง service worker ที่ตรวจ integrity ของ shell และ assets ทุก route ก่อนพร้อมออฟไลน์
+- รองรับ scope ใต้ path ย่อย การลองเตรียมแคชซ้ำ และการอัปเดตจาก Hub เมื่อผู้ใช้เลือกและปิดแท็บอื่นแล้ว
+- PASS บน Node 24.22.2 จำนวน 190 tests, statements 96.56%, branches 90.85%, functions 98.41%, lines 98.36% พร้อม lint และ production build
+- PASS เปิดแท็บใหม่ ปลดล็อก และเข้าได้ครบ 10 เกมพร้อมคู่มือหลังปิดเซิร์ฟเวอร์ที่ `/wong-pai/` ใน in-app browser
+- UNVERIFIED ภาพ 130 คู่, Playwright E2E และการติดตั้งบน iOS/Android จริง ดูวิธีรันซ้ำและหลักฐานที่ [QA](docs/qa.md)

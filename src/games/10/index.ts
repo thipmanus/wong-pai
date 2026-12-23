@@ -49,7 +49,7 @@ export function mount(ctx: Context): Page {
     )
   }
   ctx.root
-    .querySelectorAll<HTMLButtonElement>('[data-icon]')
+    .querySelectorAll<HTMLElement>('[data-icon]')
     .forEach((s) => (s.outerHTML = icon(s.dataset.icon!)))
   const logo =
     '<svg viewBox="0 0 70 66" aria-hidden="true"><g transform="rotate(-10 35 32)" stroke="#1c102c" stroke-width="2.6" stroke-linejoin="round"><path fill="#fb8199" d="M9 32 5 7l20 10q10-4 20 0L65 7l-4 25q4 24-26 28Q5 55 9 32Z"/><path fill="#ffcc55" d="M10 31 5 7l20 10 10 21 10-21L65 7l-5 24-25 24Z"/><path fill="#fff1cc" d="M9 30q17 1 26 14 9-13 26-14-4 22-26 30Q13 52 9 30Z"/><path fill="#291836" d="M8 22q15-2 27 9 14-11 27-9-1 22-22 16l-5 5-5-5Q10 44 8 22Z"/><path fill="#fff3ce" stroke="none" d="M14 27l15 5Q20 38 14 27M56 27 41 32q9 6 15-5"/><path d="M30 42h10l-5 5Z" fill="#291836"/><path fill="none" stroke-linecap="round" d="M30 49q7 6 14-2"/></g><path fill="#ffdf7f" d="m50 0 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>'
@@ -152,9 +152,7 @@ export function mount(ctx: Context): Page {
           '</div>'
         : btn('สุ่มคนเริ่มเกม', 'pick', 'dice') +
           '<div class="tip">คนถือมือถือเป็นคนที่ 1 นับตามเข็มนาฬิกา</div>'
-    ctx.root
-      .querySelectorAll<HTMLButtonElement>('.board,.warning')
-      .forEach((el) => (el.hidden = ended))
+    ctx.root.querySelectorAll<HTMLElement>('.board,.warning').forEach((el) => (el.hidden = ended))
     ctx.root.querySelector('.intro b')!.textContent = ctx.n + ' คน'
     refreshCount(ctx)
   }

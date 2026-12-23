@@ -6,7 +6,7 @@ export function backButton(ctx: Context) {
     ctx,
     `
  .back-to-hub{display:flex;align-items:center;gap:12px;width:min(100%,506px);margin:auto;padding:max(6px,env(safe-area-inset-top)) 18px 0}
- .back-to-hub button{cursor:pointer;font:inherit;font-weight:700;font-size:.94rem;min-height:44px;border:1px solid currentColor;border-radius:14px;background:transparent;color:inherit;padding:6px 13px}
+ .back-to-hub button{cursor:pointer;flex:none;font:inherit;font-weight:700;font-size:.94rem;min-height:44px;border:1px solid currentColor;border-radius:14px;background:transparent;color:inherit;padding:6px 13px}
  .back-to-hub button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
  @media print{.back-to-hub{display:none}}`,
   )

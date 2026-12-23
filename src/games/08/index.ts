@@ -1,9 +1,8 @@
 import type { Context, Page } from '../../app/types'
 import { style } from '../../app/style'
-import { backButton } from '../../shared/view'
 import css from './style.css?inline'
 import html from './view.html?raw'
-import { sheet } from '../../shared/view'
+import { backButton, sheet } from '../../shared/view'
 import { isR, pip, paths } from '../../shared/cards'
 import { centerDeal } from '../../shared/setup'
 export function mount(ctx: Context): Page {
