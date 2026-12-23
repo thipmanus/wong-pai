@@ -41,6 +41,10 @@
 
 จับภาพ production build ใหม่ครบ 130 คู่และเก็บไว้ใน `artifacts/visual-qa2/{expected,actual}` ภาพเต็มของแอปอยู่ใน `artifacts/visual-qa2/full/actual` พร้อม [รายงาน pixel diff](../artifacts/visual-qa2/report/report.json) ตำแหน่งไฟล์เหล่านี้อยู่ใน workspace ส่วนรายงานรอบก่อนอยู่ใน `artifacts/visual-final/report-verified/report.json`
 
+## GitHub Actions
+
+Workflow `Check` รันเมื่อ push และเมื่อเปิดหรืออัปเดต pull request บน Ubuntu ด้วย Node 24 ตรวจ lint, Vitest, production build และ Playwright E2E ด้วย Chromium ใช้ verifier ชั่วคราวสำหรับ build และ E2E ส่วน test ที่เทียบชุดข้อมูลโดยตรงกับ handoff จะรันบนเครื่องที่ตั้ง `HANDOFF` ไว้
+
 ## ทำซ้ำบนเครื่องที่รัน Chromium ได้
 
 ```sh

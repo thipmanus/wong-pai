@@ -8,7 +8,7 @@
 - PASS บนเครื่องด้วย `npm run coverage` จำนวน 132 tests, statements 95.05%, branches 89.19%, functions 96.76%, lines 97.31%
 - PASS ด้วย `npm run build` และ `npm run lint`
 - PASS ใน in-app browser สำหรับ lock deep link, รหัสนำศูนย์, ผล D20 หลัง reload และส่งเครื่อง เกม 01
-- ไฟล์ workflow อยู่ที่ `docs/github-actions-check.yml` เพราะ credential ที่ใช้ push ไม่มี scope `workflow`
+- Workflow `Check` อยู่ที่ `.github/workflows/check.yml` รัน lint, tests, production build และ Playwright E2E บน Ubuntu ด้วย Node 24
 - ตรวจภาพจากต้นฉบับด้วย `node tests/visual/capture.ts expected --m1` และ candidate ด้วย `node tests/visual/capture.ts actual --m1` ใช้ `HANDOFF` เดียวกัน เก็บผลใน `artifacts/m1/`
 
 ## Milestone 2 · คู่มือและเกม 03–10
