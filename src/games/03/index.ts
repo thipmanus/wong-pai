@@ -68,9 +68,7 @@ export function mount(ctx: Context): Page {
     'M10 10C3 5 12-3 16 3c2 3 0 6-2 7 9-4 12 8 4 9-2 0-4-1-5-3q0 4 3 7H8q3-3 3-7c-1 2-3 3-5 3C-2 18 1 6 10 10',
   ]
   function styleFor(i: number) {
-    return (
-      '--x:' + ((i % 4) * 100) / 3 + '%;--y:' + (i < 4 ? 0 : 100) + '%;--tone:' + roles[i].color
-    )
+    return '--x:' + ((i % 4) * 100) / 3 + '%;--y:' + (i < 4 ? 0 : 100) + '%'
   }
   function rank(i: number) {
     return roles[i].rank

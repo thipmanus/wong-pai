@@ -8,7 +8,7 @@
 - PASS บนเครื่องด้วย `npm run coverage` จำนวน 132 tests, statements 95.05%, branches 89.19%, functions 96.76%, lines 97.31%
 - PASS ด้วย `npm run build` และ `npm run lint`
 - PASS ใน in-app browser สำหรับ lock deep link, รหัสนำศูนย์, ผล D20 หลัง reload และส่งเครื่อง เกม 01
-- Browser E2E และ visual parity ยัง UNVERIFIED ใน sandbox macOS ไฟล์ workflow อยู่ที่ `docs/github-actions-check.yml` เพราะ credential ที่ใช้ push ไม่มี scope `workflow`
+- ไฟล์ workflow อยู่ที่ `docs/github-actions-check.yml` เพราะ credential ที่ใช้ push ไม่มี scope `workflow`
 - ตรวจภาพจากต้นฉบับด้วย `node tests/visual/capture.ts expected --m1` และ candidate ด้วย `node tests/visual/capture.ts actual --m1` ใช้ `HANDOFF` เดียวกัน เก็บผลใน `artifacts/m1/`
 
 ## Milestone 2 · คู่มือและเกม 03–10
@@ -25,4 +25,6 @@
 - PASS บน Node 24.22.2 จำนวน 190 tests, statements 96.56%, branches 90.85%, functions 98.41%, lines 98.36% พร้อม lint และ production build
 - PASS เปิดแท็บใหม่ ปลดล็อก และเข้าได้ครบ 10 เกมพร้อมคู่มือหลังปิดเซิร์ฟเวอร์ที่ `/wong-pai/` ใน in-app browser
 - PASS ทดสอบไว้ก่อน กลับเข้าเกม และอัปเดตสองรุ่นจาก Hub โดยคงเป้าหมาย D20 เดิม
-- UNVERIFIED ภาพ 130 คู่, Playwright E2E และการติดตั้งบน iOS/Android จริง ดูวิธีรันซ้ำและหลักฐานที่ [QA](docs/qa.md)
+- PASS Playwright E2E 7/7 บน Chromium 161 แบบ single-process
+- Visual regression ตรวจครบ 130 คู่ ผ่าน 128 คู่ตามเกณฑ์เดิม อีก 2 คู่ต่างที่ขอบนอก dialog เรียงใจและข้อความอธิบายจำนวนคนในคู่มือ
+- UNVERIFIED การติดตั้งบน iOS/Android จริง ดูวิธีรันซ้ำและหลักฐานที่ [QA](docs/qa.md)

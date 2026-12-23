@@ -88,13 +88,10 @@ export function screen(v: Round) {
     active = state === 'rule',
     quiz = state === 'guess',
     end = ['win', 'lost', 'stop'].includes(state)
-  let s =
-    def.replace(
-      '</defs>',
-      '<linearGradient id="amber" x2="0" y2="1"><stop stop-color="#ffe39a"/><stop offset="1" stop-color="#f5bc55"/></linearGradient></defs>',
-    ) +
-    rect(0, 0, 400, 792, 0, 'url(#felt)') +
-    rect(0, 0, 400, 792, 0, 'url(#grain)')
+  let s = def.replace(
+    '</defs>',
+    '<linearGradient id="amber" x2="0" y2="1"><stop stop-color="#ffe39a"/><stop offset="1" stop-color="#f5bc55"/></linearGradient></defs>',
+  )
   s +=
     group(34, 34, rect(-12, -15, 23, 30, 4, '#366c5c', gold, 1.5), 1, -18) +
     group(39, 35, rect(-12, -15, 23, 30, 4, gold) + suit(0, 0, 0, 16), 1, 11) +
@@ -317,5 +314,5 @@ export function screen(v: Round) {
       rect(x, 736, 165, 48, 12, '#0b3630') + text(x + 82, 766, 'จบเกม', 16, '#ffb6a5'),
     )
   }
-  return svg(400, 792, s)
+  return svg(400, 792, s.replaceAll('url(#net)', 'none'))
 }

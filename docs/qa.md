@@ -9,7 +9,7 @@
 | Typecheck, lint, production build | PASS | `npm run lint` และ `npm run build` บน Node 24.22.2 |
 | Unit และ DOM integration | PASS | `npm run coverage`, 132 tests, statements 95.05%, branches 89.19%, functions 96.76%, lines 97.31% |
 | Lock deep link, รหัสนำศูนย์, D20 reload และส่งเครื่อง | PASS | In-app browser จาก production build บน `/wong-pai/` ด้วย verifier ชั่วคราว |
-| Playwright E2E และภาพ 45 คู่ | UNVERIFIED | Chromium headless เปิดไม่ได้ใน sandbox ของ macOS ที่ขั้น Mach port rendezvous ก่อนเริ่มเทสต์ |
+| Playwright E2E และภาพ 45 คู่ | ตรวจซ้ำในรอบ QA | ดูผลล่าสุดในหัวข้อการตรวจซ้ำด้านล่าง |
 
 ## Milestones 2–3
 
@@ -20,10 +20,26 @@
 | Cold start บน path ย่อย | PASS | เตรียมแคชแล้วล็อกและปิดแท็บ หยุด localhost และยืนยันว่าต่อเซิร์ฟเวอร์ไม่ได้ เปิดแท็บใหม่ ปลดล็อก เปิดครบ 10 เกม และเปลี่ยนจำนวนในคู่มือได้ |
 | Cache และ update logic | PASS | Vitest ตรวจ worker build, รายการ precache, ขอบเขตแคช และการยืนยันอัปเดต |
 | อัปเดตจาก Hub และคืนเซฟ | PASS | In-app browser โหลดรุ่นเดิมพร้อม D20 ที่บันทึกไว้ เลือกไว้ก่อนแล้วกลับไปเล่นต่อ จากนั้นเลือกอัปเดตและเห็นหน้าเวอร์ชันใหม่พร้อมเป้าหมายเดิม |
-| Update เมื่อโหลดไฟล์ไม่ครบหรือมีแท็บอื่น, Playwright E2E และภาพ 130 คู่ | UNVERIFIED | มีชุดทดสอบและสคริปต์จับภาพ Chromium headless ถูกปฏิเสธใน macOS sandbox ก่อนเริ่มรันทดสอบ |
+| Update เมื่อโหลดไฟล์ไม่ครบหรือมีแท็บอื่น | PASS | Playwright จำลองไฟล์หาย ตรวจว่ารุ่นเดิมยังใช้ได้ แล้วทดสอบการเลื่อนอัปเดต ปิดแท็บที่ใช้งานอยู่ และคงผล D20 หลังอัปเดต |
 | ติดตั้งและเปิดจากไอคอนบน iOS และ Android | UNVERIFIED | ยังไม่มีผลทดสอบจากเครื่องจริง |
 
-คู่มือปรับข้อความให้ชัดว่าจำนวนคนใหม่ใช้กับเกมใหม่เท่านั้น ผลตรวจ pixel diff และภาพเปรียบเทียบยังรอการรันบนสภาพแวดล้อมที่เปิด Chromium ได้
+## ตรวจซ้ำด้วย Chromium
+
+ใช้ Chromium headless 161.0.8219.4 บน macOS arm64, Node 24.22.2, locale `th-TH`, DPR 1 และ reduced motion เปิด Chromium แบบ single-process สำหรับ sandbox และใช้ browser คนละ process ต่อเคสเพื่อเลี่ยงปัญหาจากการปิด browser context
+
+- **Playwright 7/7** ผ่านบน production build ใต้ `/wong-pai/` รวมการคุม route, การซ่อนกฎลับ, cold start และการอัปเดต
+- **190 tests** ผ่าน Coverage รอบล่าสุด 98.42% lines และ 90.79% branches รวม lint, TypeScript และ production build ผ่าน
+- รอบแรกได้ **86/130 คู่** แก้พื้นหลัง SVG ของจับทางและพื้นภาพของเหลี่ยมจัดให้เหมือนต้นฉบับ และตรวจขอบ dialog เรียงใจ
+- ภาพเต็มแสดงแถวกลับ Hub และลิงก์ล็อก/คู่มือตามขอบเขตที่อนุญาต สคริปต์จัดตำแหน่งเฉพาะ tile ให้ตรงขอบ CSS pixel ก่อนตัดภาพ และตัด main ของคู่มือจากภาพเต็มที่ scroll 0 เพื่อไม่ให้ sticky bar บังเนื้อหา เก็บทั้งภาพก่อนปรับวิธีจับและหลังปรับไว้คนละโฟลเดอร์
+
+ผลตัวเทียบรอบล่าสุด **128/130 คู่ผ่าน** โดยยังใช้เกณฑ์เดิม 0.5% ที่ต่างเกิน 16/255 ต่อช่องสี
+
+| คู่ที่ยังเกินเกณฑ์ | ผล pixel diff | ตรวจจากภาพ |
+|---|---:|---|
+| เรียงใจ · ยืนยันจบ · 320×660 | 0.558% (381 px) | ส่วนต่างอยู่ที่พื้นหลังนอกมุมโค้งและขอบล่างของ dialog เนื้อหาและปุ่มใน dialog ตรงกัน |
+| คู่มือ · 1280×900 | 0.540% (5,745 px) | ส่วนต่างอยู่ที่ข้อความท้ายคู่มือที่อธิบายว่าจำนวนคนใหม่มีผลต่อเกมใหม่ |
+
+เก็บข้อแตกต่างทั้งสองไว้ในรายงานดิบเป็น FAIL ตามเกณฑ์ตัวเลข ภาพอ้างอิงและภาพแอปครบ 130 คู่ใน `artifacts/visual-final/{expected,actual}` ภาพเต็มอยู่ใน `artifacts/visual-final/full` และ diff อยู่ใน `artifacts/visual-final/report-verified/report.json` รายงานรอบแรกอยู่ใน `artifacts/visual/report-before/report.json`
 
 ## ทำซ้ำบนเครื่องที่รัน Chromium ได้
 
@@ -40,3 +56,6 @@ python3 "$HANDOFF/qa/compare.py" artifacts/visual/expected artifacts/visual/actu
 ```
 
 จับภาพจากไฟล์ต้นฉบับด้วย `expected` และใช้ build ที่ต้องการตรวจด้วย `actual` เก็บทั้งภาพเต็มและ diff ใน `artifacts/visual` ติดตั้ง Pillow สำหรับขั้นตอนเทียบภาพ ตรวจด้วยตาตามเกณฑ์ใน handoff และบันทึกความต่างที่อนุญาตไว้แยกจากผล pixel diff
+
+
+บน macOS sandbox ใช้ `WONGPAI_CHROMIUM_SINGLE_PROCESS=1` และรัน E2E ด้วย `npm run e2e -- --fully-parallel --workers=7` เมื่อใช้ชุดนี้ที่มี 7 เคส ใช้ `WONGPAI_PYTHON` ระบุ interpreter ที่มี Pillow และ `WONGPAI_VISUAL_DIR` ระบุโฟลเดอร์หลักฐานใหม่สำหรับการจับ baseline จาก prototype
